@@ -14,9 +14,9 @@ cart.forEach((cartItem)=>{
     if(product.id === productId){
       matchingProduct=product
     }
-  })
+  });
 
-  cartSummaryHTMl+=`<div class="cart-item-container">
+  cartSummaryHTMl +=`<div class="cart-item-container">
 <div class="delivery-date">
 Delivery date: Tuesday, June 21
 </div>
@@ -94,4 +94,5 @@ Delivery date: Tuesday, June 21
 
 `;
 });
-document.querySelector('js-order-summary').innerHTML=cartSummaryHTMl;
+console.log(cartSummaryHTMl);
+document.querySelector('.js-order-summary').innerHTML= cartSummaryHTMl;
