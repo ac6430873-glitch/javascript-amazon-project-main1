@@ -1,29 +1,6 @@
-const products = [{
-  image:'images/products/athletic-cotton-socks-6-pairs.jpg',
-  name:'Black and Gray Athletic Cotton Socks - 6 Pairs',
-  rating:{
-    stars:4.5,
-    count:87
-  },
-  priceCents:1090
-},{
-  image:'images/products/intermediate-composite-basketball.jpg',
-  name:'Intermediate Size Basketball',
-  rating:{
-    stars:4,
-    count:127,
-  },
-  priceCents:2095
-  },
-{
-  image:'adults-plain-cotton-tshirt-2-pack-teal.jpg',
-  name:'adult plain cotton tshirt-2 pack',
-  rating:{
-    stars:4.5,
-    count:56
-  },
-priceCents:799
-}];
+import{cart, addToCart} from'../data/cart.js'
+
+import{products}from'../data/products.js';
 
 let productsHTML = '';
 
@@ -74,7 +51,8 @@ products.forEach((product) => {
         Added
       </div>
 
-      <button class="add-to-cart-button button-primary">
+      <button class="add-to-cart-button button-primary js-add-to-cart"
+        data-productId="${product.id}">
         Add to Cart
       </button>
 
@@ -83,3 +61,25 @@ products.forEach((product) => {
 });
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
+
+
+  function updateCartQuantity(){
+      let cartQuantity = 0;
+
+    cart.forEach((cartItem) => {
+      cartQuantity += cartItem.quantity;
+    });
+
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+  }
+      
+document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+  button.addEventListener('click', () => {
+
+     const productId = button.dataset.productid;
+    addToCart(productId);
+    updateCartQuantity();
+
+   
+});
+});
